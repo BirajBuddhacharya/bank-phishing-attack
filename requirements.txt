@@ -1,0 +1,4 @@
+# Runtime dependencies for the PoC scripts.
+# The vendored pentest-skill scripts use the Python standard library only.
+httpx>=0.27
+requests>=2.31

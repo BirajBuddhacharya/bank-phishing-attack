@@ -1,0 +1,1 @@
+import{r as e}from"./useRouter-DeDOna9C.js";import{T as t}from"./index-NITF3Wdz.js";var n=e();function r(){return(0,n.jsx)(t,{})}export{r as component};

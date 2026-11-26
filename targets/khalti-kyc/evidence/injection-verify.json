@@ -1,0 +1,22 @@
+{
+  "kyc-id-front": {
+    "write": 200,
+    "read": 200,
+    "content_match": true
+  },
+  "kyc-id-back": {
+    "write": 200,
+    "read": 200,
+    "content_match": true
+  },
+  "kyc-passports": {
+    "write": 200,
+    "read": 200,
+    "content_match": true
+  },
+  "kyc-selfies": {
+    "write": 200,
+    "read": 200,
+    "content_match": true
+  }
+}

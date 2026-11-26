@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.env
+.env.*
+
+# Pentest harness state (created locally by scope.py; contains raw requests)
+project.db
+project.db-*
+*.db
+*.db.bak
+*.sqlite
+*.sqlite3
+
+# Throwaway account sessions
+*.session.json
+**/recon/keys/a.jwt
+**/recon/keys/b.jwt
+
+# PoC output (never commit downloaded documents)
+poc_downloads/
+poc_manifest.json
+targets/khalti-kyc/evidence/step0-*
+targets/khalti-kyc/evidence/manifest.json
+
+# Agent/tooling scratch
+.agents/
+.skills/
+node_modules/
+.DS_Store
+*.log

@@ -1,0 +1,38 @@
+[
+  {
+    "test": "owner creates own document",
+    "status": 200,
+    "body": "{\"Key\":\"kyc-id-front/9e794732-a947-4455-b30b-3766b4404230/own-doc.jpg\",\"Id\":\"85d7a977-d164-4e67-a4c6-ac00c73b1639\",\"version\":\"9c08392f-35af-4fe5-a07d-",
+    "state_after": "ORIGINAL"
+  },
+  {
+    "test": "owner POST x-upsert (app-shaped upload())",
+    "status": 400,
+    "body": "{\"statusCode\":\"403\",\"error\":\"Unauthorized\",\"message\":\"new row violates row-level security policy\",\"code\":\"AccessDenied\"}",
+    "state_after": "ORIGINAL"
+  },
+  {
+    "test": "owner PUT (object update)",
+    "status": 400,
+    "body": "{\"statusCode\":\"403\",\"error\":\"Unauthorized\",\"message\":\"new row violates row-level security policy\",\"code\":\"AccessDenied\"}",
+    "state_after": "ORIGINAL"
+  },
+  {
+    "test": "owner POST x-upsert + x-metadata swap",
+    "status": 400,
+    "body": "{\"statusCode\":\"403\",\"error\":\"Unauthorized\",\"message\":\"new row violates row-level security policy\",\"code\":\"AccessDenied\"}",
+    "state_after": "ORIGINAL"
+  },
+  {
+    "test": "owner creates a SECOND (new path) document",
+    "status": 200,
+    "body": "{\"Key\":\"kyc-id-front/9e794732-a947-4455-b30b-3766b4404230/own-doc-v2.jpg\",\"Id\":\"1021f993-bc64-485c-a900-2b4f04c738fe\",\"version\":\"026047c3-e86c-4131-a8",
+    "state_after": "REPLACED"
+  },
+  {
+    "test": "owner move SECOND over FIRST (x-upsert)",
+    "status": 400,
+    "body": "{\"statusCode\":\"409\",\"error\":\"Duplicate\",\"message\":\"The resource already exists\",\"code\":\"KeyAlreadyExists\"}",
+    "state_after": "ORIGINAL"
+  }
+]

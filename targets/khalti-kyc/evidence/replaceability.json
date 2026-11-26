@@ -1,0 +1,232 @@
+{
+  "bucket_state": [
+    {
+      "bucket": "kyc-id-front",
+      "final_state": "ORIGINAL",
+      "final_status": 200,
+      "final_sha256": "1db827b234e11d4d692c0cf2ca72fd037d0dca66f292b087de1b37deb582f9d2",
+      "final_bytes": 35
+    },
+    {
+      "bucket": "kyc-id-back",
+      "final_state": "ORIGINAL",
+      "final_status": 200,
+      "final_sha256": "1db827b234e11d4d692c0cf2ca72fd037d0dca66f292b087de1b37deb582f9d2",
+      "final_bytes": 35
+    },
+    {
+      "bucket": "kyc-passports",
+      "final_state": "ORIGINAL",
+      "final_status": 200,
+      "final_sha256": "1db827b234e11d4d692c0cf2ca72fd037d0dca66f292b087de1b37deb582f9d2",
+      "final_bytes": 35
+    },
+    {
+      "bucket": "kyc-selfies",
+      "final_state": "ORIGINAL",
+      "final_status": 200,
+      "final_sha256": "1db827b234e11d4d692c0cf2ca72fd037d0dca66f292b087de1b37deb582f9d2",
+      "final_bytes": 35
+    }
+  ],
+  "vectors": [
+    {
+      "vector": "plain POST (create-over-existing)",
+      "bucket": "kyc-id-front",
+      "status": 400,
+      "body": "{\"statusCode\":\"409\",\"error\":\"Duplicate\",\"message\":\"The resource already exists\",\"code\":\"KeyAlreadyExists\"}",
+      "outcome": "blocked"
+    },
+    {
+      "vector": "POST + x-upsert: true",
+      "bucket": "kyc-id-front",
+      "status": 400,
+      "body": "{\"statusCode\":\"403\",\"error\":\"Unauthorized\",\"message\":\"new row violates row-level security policy\",\"code\":\"AccessDenied\"}",
+      "outcome": "blocked"
+    },
+    {
+      "vector": "POST + x-upsert + cache-control",
+      "bucket": "kyc-id-front",
+      "status": 400,
+      "body": "{\"statusCode\":\"403\",\"error\":\"Unauthorized\",\"message\":\"new row violates row-level security policy\",\"code\":\"AccessDenied\"}",
+      "outcome": "blocked"
+    },
+    {
+      "vector": "PUT (object update)",
+      "bucket": "kyc-id-front",
+      "status": 400,
+      "body": "{\"statusCode\":\"403\",\"error\":\"Unauthorized\",\"message\":\"new row violates row-level security policy\",\"code\":\"AccessDenied\"}",
+      "outcome": "blocked"
+    },
+    {
+      "vector": "POST /object/move x-upsert=true",
+      "bucket": "kyc-id-front",
+      "status": 400,
+      "body": "{\"statusCode\":\"409\",\"error\":\"Duplicate\",\"message\":\"The resource already exists\",\"code\":\"KeyAlreadyExists\"}",
+      "outcome": "blocked"
+    },
+    {
+      "vector": "POST /object/copy x-upsert=true",
+      "bucket": "kyc-id-front",
+      "status": 400,
+      "body": "{\"statusCode\":\"403\",\"error\":\"Unauthorized\",\"message\":\"new row violates row-level security policy\",\"code\":\"AccessDenied\"}",
+      "outcome": "blocked"
+    },
+    {
+      "vector": "x-upsert on A's OWN object",
+      "bucket": "kyc-id-front",
+      "status": 400,
+      "body": "{\"statusCode\":\"403\",\"error\":\"Unauthorized\",\"message\":\"new row violates row-level security policy\",\"code\":\"AccessDenied\"}",
+      "outcome": "blocked"
+    },
+    {
+      "vector": "plain POST (create-over-existing)",
+      "bucket": "kyc-id-back",
+      "status": 400,
+      "body": "{\"statusCode\":\"409\",\"error\":\"Duplicate\",\"message\":\"The resource already exists\",\"code\":\"KeyAlreadyExists\"}",
+      "outcome": "blocked"
+    },
+    {
+      "vector": "POST + x-upsert: true",
+      "bucket": "kyc-id-back",
+      "status": 400,
+      "body": "{\"statusCode\":\"403\",\"error\":\"Unauthorized\",\"message\":\"new row violates row-level security policy\",\"code\":\"AccessDenied\"}",
+      "outcome": "blocked"
+    },
+    {
+      "vector": "POST + x-upsert + cache-control",
+      "bucket": "kyc-id-back",
+      "status": 400,
+      "body": "{\"statusCode\":\"403\",\"error\":\"Unauthorized\",\"message\":\"new row violates row-level security policy\",\"code\":\"AccessDenied\"}",
+      "outcome": "blocked"
+    },
+    {
+      "vector": "PUT (object update)",
+      "bucket": "kyc-id-back",
+      "status": 400,
+      "body": "{\"statusCode\":\"403\",\"error\":\"Unauthorized\",\"message\":\"new row violates row-level security policy\",\"code\":\"AccessDenied\"}",
+      "outcome": "blocked"
+    },
+    {
+      "vector": "POST /object/move x-upsert=true",
+      "bucket": "kyc-id-back",
+      "status": 400,
+      "body": "{\"statusCode\":\"409\",\"error\":\"Duplicate\",\"message\":\"The resource already exists\",\"code\":\"KeyAlreadyExists\"}",
+      "outcome": "blocked"
+    },
+    {
+      "vector": "POST /object/copy x-upsert=true",
+      "bucket": "kyc-id-back",
+      "status": 400,
+      "body": "{\"statusCode\":\"403\",\"error\":\"Unauthorized\",\"message\":\"new row violates row-level security policy\",\"code\":\"AccessDenied\"}",
+      "outcome": "blocked"
+    },
+    {
+      "vector": "x-upsert on A's OWN object",
+      "bucket": "kyc-id-back",
+      "status": 400,
+      "body": "{\"statusCode\":\"403\",\"error\":\"Unauthorized\",\"message\":\"new row violates row-level security policy\",\"code\":\"AccessDenied\"}",
+      "outcome": "blocked"
+    },
+    {
+      "vector": "plain POST (create-over-existing)",
+      "bucket": "kyc-passports",
+      "status": 400,
+      "body": "{\"statusCode\":\"409\",\"error\":\"Duplicate\",\"message\":\"The resource already exists\",\"code\":\"KeyAlreadyExists\"}",
+      "outcome": "blocked"
+    },
+    {
+      "vector": "POST + x-upsert: true",
+      "bucket": "kyc-passports",
+      "status": 400,
+      "body": "{\"statusCode\":\"403\",\"error\":\"Unauthorized\",\"message\":\"new row violates row-level security policy\",\"code\":\"AccessDenied\"}",
+      "outcome": "blocked"
+    },
+    {
+      "vector": "POST + x-upsert + cache-control",
+      "bucket": "kyc-passports",
+      "status": 400,
+      "body": "{\"statusCode\":\"403\",\"error\":\"Unauthorized\",\"message\":\"new row violates row-level security policy\",\"code\":\"AccessDenied\"}",
+      "outcome": "blocked"
+    },
+    {
+      "vector": "PUT (object update)",
+      "bucket": "kyc-passports",
+      "status": 400,
+      "body": "{\"statusCode\":\"403\",\"error\":\"Unauthorized\",\"message\":\"new row violates row-level security policy\",\"code\":\"AccessDenied\"}",
+      "outcome": "blocked"
+    },
+    {
+      "vector": "POST /object/move x-upsert=true",
+      "bucket": "kyc-passports",
+      "status": 400,
+      "body": "{\"statusCode\":\"409\",\"error\":\"Duplicate\",\"message\":\"The resource already exists\",\"code\":\"KeyAlreadyExists\"}",
+      "outcome": "blocked"
+    },
+    {
+      "vector": "POST /object/copy x-upsert=true",
+      "bucket": "kyc-passports",
+      "status": 400,
+      "body": "{\"statusCode\":\"403\",\"error\":\"Unauthorized\",\"message\":\"new row violates row-level security policy\",\"code\":\"AccessDenied\"}",
+      "outcome": "blocked"
+    },
+    {
+      "vector": "x-upsert on A's OWN object",
+      "bucket": "kyc-passports",
+      "status": 400,
+      "body": "{\"statusCode\":\"403\",\"error\":\"Unauthorized\",\"message\":\"new row violates row-level security policy\",\"code\":\"AccessDenied\"}",
+      "outcome": "blocked"
+    },
+    {
+      "vector": "plain POST (create-over-existing)",
+      "bucket": "kyc-selfies",
+      "status": 400,
+      "body": "{\"statusCode\":\"409\",\"error\":\"Duplicate\",\"message\":\"The resource already exists\",\"code\":\"KeyAlreadyExists\"}",
+      "outcome": "blocked"
+    },
+    {
+      "vector": "POST + x-upsert: true",
+      "bucket": "kyc-selfies",
+      "status": 400,
+      "body": "{\"statusCode\":\"403\",\"error\":\"Unauthorized\",\"message\":\"new row violates row-level security policy\",\"code\":\"AccessDenied\"}",
+      "outcome": "blocked"
+    },
+    {
+      "vector": "POST + x-upsert + cache-control",
+      "bucket": "kyc-selfies",
+      "status": 400,
+      "body": "{\"statusCode\":\"403\",\"error\":\"Unauthorized\",\"message\":\"new row violates row-level security policy\",\"code\":\"AccessDenied\"}",
+      "outcome": "blocked"
+    },
+    {
+      "vector": "PUT (object update)",
+      "bucket": "kyc-selfies",
+      "status": 400,
+      "body": "{\"statusCode\":\"403\",\"error\":\"Unauthorized\",\"message\":\"new row violates row-level security policy\",\"code\":\"AccessDenied\"}",
+      "outcome": "blocked"
+    },
+    {
+      "vector": "POST /object/move x-upsert=true",
+      "bucket": "kyc-selfies",
+      "status": 400,
+      "body": "{\"statusCode\":\"409\",\"error\":\"Duplicate\",\"message\":\"The resource already exists\",\"code\":\"KeyAlreadyExists\"}",
+      "outcome": "blocked"
+    },
+    {
+      "vector": "POST /object/copy x-upsert=true",
+      "bucket": "kyc-selfies",
+      "status": 400,
+      "body": "{\"statusCode\":\"403\",\"error\":\"Unauthorized\",\"message\":\"new row violates row-level security policy\",\"code\":\"AccessDenied\"}",
+      "outcome": "blocked"
+    },
+    {
+      "vector": "x-upsert on A's OWN object",
+      "bucket": "kyc-selfies",
+      "status": 400,
+      "body": "{\"statusCode\":\"403\",\"error\":\"Unauthorized\",\"message\":\"new row violates row-level security policy\",\"code\":\"AccessDenied\"}",
+      "outcome": "blocked"
+    }
+  ],
+  "original_sha256": "1db827b234e11d4d692c0cf2ca72fd037d0dca66f292b087de1b37deb582f9d2",
+  "replacement_sha256": "5a78b2f8078d94d467ecb61b1e05f1a6addb6d56f8cb14223cb8c1c4e4dfa0b0"
+}
